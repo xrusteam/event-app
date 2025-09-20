@@ -1,0 +1,6 @@
+@if (eventsData$ | async; as eventsData) {
+<h2 class="title">События на таймлайне:</h2>
+<app-events-timeline [eventData]="eventsData"></app-events-timeline>
+} @else {
+<span>Loading...</span>
+}

@@ -1,0 +1,25 @@
+<div class="events">
+  <div class="events__event-timeline-wrapper">
+    <div class="events__event-timeline">
+      @for(eventInterval of eventIntervals(); track eventInterval.id) {
+      <div
+        [tooltip]="tooltip"
+        [context]="{ info: eventInterval.info }"
+        class="events__event-timeline-item"
+        [style]="computeStyles(eventInterval.data, $first, $last)"
+      ></div>
+      }
+    </div>
+  </div>
+</div>
+
+<ng-template #tooltip let-info="info">
+  <div class="tooltip">
+    <div>
+      <b>{{ info.dateStart | date : "dd.MM.yyyy HH:mm" }}</b>
+      –
+      <b>{{ info.dateEnd | date : "dd.MM.yyyy HH:mm" }}</b>
+    </div>
+    <div>Type: {{ info.type | eventTypeLabel }}</div>
+  </div>
+</ng-template>
